@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Life | Excellence Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        school: {
+                            navy: '#1e3a8a',
+                            gold: '#f59e0b',
+                            light: '#f3f4f6',
+                            dark: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="assets/theme.js" defer></script>
+</head>
+<body class="bg-school-light dark:bg-gray-800 dark:bg-school-dark font-sans text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
+    <!-- Header & Navigation -->
+    <header class="bg-school-navy text-white sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fas fa-graduation-cap text-3xl text-school-gold"></i>
+                <span class="text-2xl font-bold tracking-tight uppercase">Excellence Academy</span>
+            </div>
+            <nav class="hidden lg:flex space-x-8 font-medium">
+                <a href="index.html" class="hover:text-school-gold transition">Home</a>
+                <a href="about.html" class="hover:text-school-gold transition">About</a>
+                <a href="academics.html" class="hover:text-school-gold transition">Academics</a>
+                <a href="admissions.html" class="hover:text-school-gold transition">Admissions</a>
+                <a href="student-life.html" class="text-school-gold border-b-2 border-school-gold pb-1">Student Life</a>
+                <a href="contact.html" class="hover:text-school-gold transition">Contact</a>
+                <button onclick="toggleDarkMode()" class="p-2 rounded-full hover:bg-white dark:bg-gray-900 hover:bg-opacity-20 transition" title="Toggle Dark Mode">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block text-school-gold"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-school-navy text-white px-6 py-4 space-y-4 border-t border-gray-700">
+        <a href="index.html" class="block hover:text-school-gold">Home</a>
+        <a href="about.html" class="block hover:text-school-gold">About</a>
+        <a href="academics.html" class="block hover:text-school-gold">Academics</a>
+        <a href="admissions.html" class="block hover:text-school-gold">Admissions</a>
+        <a href="student-life.html" class="block hover:text-school-gold">Student Life</a>
+        <a href="contact.html" class="block hover:text-school-gold">Contact</a>
+    </div>
+
+
+    <!-- Page Header -->
+    <section class="bg-school-navy py-20 text-white text-center">
+        <h1 class="text-5xl font-bold mb-4">Student Life</h1>
+        <p class="text-xl text-gray-300">Discover your passions beyond the classroom</p>
+    </section>
+
+    <!-- Activities -->
+    <section class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mb-20 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-school-navy dark:text-school-gold mb-6">Clubs & Organizations</h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-400 mb-8">
+                        From robotics and debate to drama and choir, we offer over 30 student-led clubs that cater to a wide range of interests. These clubs provide students with opportunities to develop leadership skills, collaborate with peers, and pursue their hobbies.
+                    </p>
+                    <ul class="grid grid-cols-2 gap-4">
+                        <li class="flex items-center space-x-2 text-gray-700">
+                            <i class="fas fa-check-circle text-school-gold"></i>
+                            <span>Model United Nations</span>
+                        </li>
+                        <li class="flex items-center space-x-2 text-gray-700">
+                            <i class="fas fa-check-circle text-school-gold"></i>
+                            <span>Robotics Club</span>
+                        </li>
+                        <li class="flex items-center space-x-2 text-gray-700">
+                            <i class="fas fa-check-circle text-school-gold"></i>
+                            <span>Art & Design Guild</span>
+                        </li>
+                        <li class="flex items-center space-x-2 text-gray-700">
+                            <i class="fas fa-check-circle text-school-gold"></i>
+                            <span>Environment Club</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=400&q=80" alt="Students 1" class="rounded-lg shadow-md">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80" alt="Students 2" class="rounded-lg shadow-md mt-8">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center flex-row-reverse">
+                <div class="order-2 md:order-1">
+                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80" alt="Sports" class="rounded-xl shadow-lg">
+                </div>
+                <div class="order-1 md:order-2">
+                    <h2 class="text-3xl font-bold text-school-navy dark:text-school-gold mb-6">Athletics & Physical Education</h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-400 mb-8">
+                        Our comprehensive sports program encourages students of all abilities to participate. We believe that physical activity is essential for a healthy body and mind, and our competitive teams have won numerous regional championships.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="bg-white dark:bg-gray-900 px-4 py-2 rounded-full border border-gray-200 dark:border-gray-700 shadow-sm font-semibold">Basketball</span>
+                        <span class="bg-white dark:bg-gray-900 px-4 py-2 rounded-full border border-gray-200 dark:border-gray-700 shadow-sm font-semibold">Soccer</span>
+                        <span class="bg-white dark:bg-gray-900 px-4 py-2 rounded-full border border-gray-200 dark:border-gray-700 shadow-sm font-semibold">Swimming</span>
+                        <span class="bg-white dark:bg-gray-900 px-4 py-2 rounded-full border border-gray-200 dark:border-gray-700 shadow-sm font-semibold">Tennis</span>
+                        <span class="bg-white dark:bg-gray-900 px-4 py-2 rounded-full border border-gray-200 dark:border-gray-700 shadow-sm font-semibold">Volleyball</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-gray-800 pb-12">
+            <div class="col-span-1 md:col-span-1">
+                <div class="flex items-center space-x-3 mb-6">
+                    <i class="fas fa-graduation-cap text-3xl text-school-gold"></i>
+                    <span class="text-2xl font-bold tracking-tight uppercase">Excellence Academy</span>
+                </div>
+                <p class="text-gray-400 mb-6">Empowering students to reach their full potential through innovative education and character building.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-2xl hover:text-school-gold transition"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="text-2xl hover:text-school-gold transition"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-2xl hover:text-school-gold transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-2xl hover:text-school-gold transition"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold mb-6">Quick Links</h4>
+                <ul class="space-y-4 text-gray-400">
+                    <li><a href="about.html" class="hover:text-white transition">Mission & Vision</a></li>
+                    <li><a href="academics.html" class="hover:text-white transition">Our Curriculum</a></li>
+                    <li><a href="admissions.html" class="hover:text-white transition">Apply Online</a></li>
+                    <li><a href="#" class="hover:text-white transition">Term Dates</a></li>
+                    <li><a href="contact.html" class="hover:text-white transition">Visit Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold mb-6">Resources</h4>
+                <ul class="space-y-4 text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Student Portal</a></li>
+                    <li><a href="#" class="hover:text-white transition">Parent Portal</a></li>
+                    <li><a href="#" class="hover:text-white transition">Staff Directory</a></li>
+                    <li><a href="#" class="hover:text-white transition">Alumni Association</a></li>
+                    <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold mb-6">Newsletter</h4>
+                <p class="text-gray-400 mb-4">Subscribe to our newsletter for latest updates.</p>
+                <form class="flex flex-col space-y-3">
+                    <input type="email" placeholder="Email Address" class="bg-gray-800 border-none rounded px-4 py-3 focus:ring-2 focus:ring-school-gold outline-none">
+                    <button class="bg-school-gold text-school-navy dark:text-school-gold font-bold py-3 rounded hover:bg-yellow-600 transition">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 mt-8 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+            <p>&copy; <span class="current-year"></span> Excellence Academy. All Rights Reserved.</p>
+            <p class="mt-4 md:mt-0">123 Education Drive, Knowledge City, State 45678</p>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-school-gold text-school-navy w-12 h-12 rounded-full shadow-lg hidden flex items-center justify-center hover:bg-yellow-600 transition z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+</body>
+</html>
