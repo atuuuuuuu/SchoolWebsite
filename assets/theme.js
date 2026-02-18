@@ -32,16 +32,25 @@ if (backToTopBtn) {
     };
 }
 
-// Mobile Menu Toggle Logic
-const toggleMobileMenu = () => {
-    const mobileMenu = document.getElementById('mobileMenu');
-    if (mobileMenu) {
-        mobileMenu.classList.toggle('hidden');
-    }
-};
-
-// Dynamic Copyright Year
+// Mobile Menu Logic
 document.addEventListener('DOMContentLoaded', () => {
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const closeMenuBtn = document.getElementById('close-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+    }
+
+    if (closeMenuBtn && mobileMenu) {
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+    }
+
+    // Dynamic Copyright Year
     const yearElements = document.querySelectorAll('.current-year');
     const currentYear = new Date().getFullYear();
     yearElements.forEach(el => el.textContent = currentYear);

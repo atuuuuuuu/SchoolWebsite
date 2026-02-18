@@ -3,196 +3,206 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admissions | Excellence Academy</title>
+    <title data-i18n="admissions">Admissions - New Mongol College of Technology</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        school: {
-                            navy: '#1e3a8a',
-                            gold: '#f59e0b',
-                            light: '#f3f4f6',
-                            dark: '#0f172a',
-                        }
+                        'school-blue': '#1b1e84',
+                        'school-red': '#e21f26',
                     }
                 }
             }
         }
     </script>
+    <script src="assets/translations.js" defer></script>
     <script src="assets/theme.js" defer></script>
 </head>
-<body class="bg-school-light dark:bg-gray-800 dark:bg-school-dark font-sans text-gray-800 dark:text-gray-200 transition-colors duration-300">
+<body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
 
-    <!-- Header & Navigation -->
-    <header class="bg-school-navy text-white sticky top-0 z-50 shadow-md">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+    <!-- Header -->
+    <header class="bg-school-blue text-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-3 flex justify-between items-center">
             <div class="flex items-center space-x-3">
-                <i class="fas fa-graduation-cap text-3xl text-school-gold"></i>
-                <span class="text-2xl font-bold tracking-tight uppercase">Excellence Academy</span>
+                <img src="assets/logo.jpeg" alt="NMCT Logo" class="h-12 w-12 object-contain bg-white rounded-full p-1">
+                <div>
+                    <span class="text-xl font-bold block leading-none" data-i18n="schoolNameShort">NMCT KOSEN</span>
+                    <span class="text-[10px] text-gray-300 font-semibold uppercase tracking-wider" data-i18n="motto">Building the country with our own hands</span>
+                </div>
             </div>
-            <nav class="hidden lg:flex space-x-8 font-medium">
-                <a href="index.html" class="hover:text-school-gold transition">Home</a>
-                <a href="about.html" class="hover:text-school-gold transition">About</a>
-                <a href="academics.html" class="hover:text-school-gold transition">Academics</a>
-                <a href="admissions.html" class="text-school-gold border-b-2 border-school-gold pb-1">Admissions</a>
-                <a href="student-life.html" class="hover:text-school-gold transition">Student Life</a>
-                <a href="contact.html" class="hover:text-school-gold transition">Contact</a>
-                <button onclick="toggleDarkMode()" class="p-2 rounded-full hover:bg-white dark:bg-gray-900 hover:bg-opacity-20 transition" title="Toggle Dark Mode">
-                    <i class="fas fa-moon dark:hidden"></i>
-                    <i class="fas fa-sun hidden dark:block text-school-gold"></i>
+
+            <!-- Desktop Nav -->
+            <ul class="hidden md:flex space-x-6 font-medium items-center">
+                <li><a href="index.html" class="hover:text-school-red transition" data-i18n="home">Home</a></li>
+                <li><a href="about.html" class="hover:text-school-red transition" data-i18n="about">About</a></li>
+                <li><a href="academics.html" class="hover:text-school-red transition" data-i18n="academics">Academics</a></li>
+                <li><a href="admissions.html" class="text-school-red" data-i18n="admissions">Admissions</a></li>
+                <li><a href="student-life.html" class="hover:text-school-red transition" data-i18n="studentLife">Student Life</a></li>
+                <li><a href="contact.html" class="hover:text-school-red transition" data-i18n="contact">Contact</a></li>
+
+                <li class="flex items-center space-x-2 border-l border-gray-500 pl-4 ml-2">
+                    <button onclick="setLanguage('en')" class="text-xs hover:text-school-red transition">EN</button>
+                    <span class="text-gray-500 text-xs">|</span>
+                    <button onclick="setLanguage('mn')" class="text-xs hover:text-school-red transition">MN</button>
+                </li>
+
+                <li>
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+                    </button>
+                </li>
+            </ul>
+
+            <div class="md:hidden flex items-center space-x-4">
+                <button class="text-2xl focus:outline-none" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
                 </button>
-            </nav>
-        </div>
+            </div>
+        </nav>
     </header>
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-school-navy text-white px-6 py-4 space-y-4 border-t border-gray-700">
-        <a href="index.html" class="block hover:text-school-gold">Home</a>
-        <a href="about.html" class="block hover:text-school-gold">About</a>
-        <a href="academics.html" class="block hover:text-school-gold">Academics</a>
-        <a href="admissions.html" class="block hover:text-school-gold">Admissions</a>
-        <a href="student-life.html" class="block hover:text-school-gold">Student Life</a>
-        <a href="contact.html" class="block hover:text-school-gold">Contact</a>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-school-blue text-white z-[60] transform translate-x-full transition-transform duration-300 md:hidden flex flex-col p-8">
+        <button class="self-end text-3xl mb-8" id="close-menu-btn">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul class="space-y-6 text-2xl font-bold">
+            <li><a href="index.html" class="hover:text-school-red" data-i18n="home">Home</a></li>
+            <li><a href="about.html" class="hover:text-school-red" data-i18n="about">About</a></li>
+            <li><a href="academics.html" class="hover:text-school-red" data-i18n="academics">Academics</a></li>
+            <li><a href="admissions.html" class="text-school-red" data-i18n="admissions">Admissions</a></li>
+            <li><a href="student-life.html" class="hover:text-school-red" data-i18n="studentLife">Student Life</a></li>
+            <li><a href="contact.html" class="hover:text-school-red" data-i18n="contact">Contact</a></li>
+        </ul>
+        <div class="mt-auto flex justify-center space-x-6">
+            <button onclick="setLanguage('en')" class="text-xl font-bold">EN</button>
+            <button onclick="setLanguage('mn')" class="text-xl font-bold">MN</button>
+            <button onclick="toggleDarkMode()" class="text-xl"><i class="fas fa-adjust"></i></button>
+        </div>
     </div>
 
+    <main>
+        <!-- Page Header -->
+        <section class="bg-school-blue text-white py-16">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4" data-i18n="admissions">Admissions</h1>
+                <p class="text-xl max-w-2xl mx-auto" data-i18n="admissionProcess">Admission Process</p>
+            </div>
+        </section>
 
-    <!-- Page Header -->
-    <section class="bg-school-navy py-20 text-white text-center">
-        <h1 class="text-5xl font-bold mb-4">Admissions</h1>
-        <p class="text-xl text-gray-300">Join our community of learners and leaders</p>
-    </section>
-
-    <!-- Admissions Process -->
-    <section class="py-20">
-        <div class="container mx-auto px-6">
-            <div class="flex flex-col lg:flex-row gap-16">
-                <div class="lg:w-2/3">
-                    <h2 class="text-3xl font-bold text-school-navy dark:text-school-gold mb-8">Admissions Process</h2>
-                    <div class="space-y-12">
-                        <div class="flex gap-6">
-                            <div class="flex-shrink-0 w-12 h-12 bg-school-gold text-school-navy dark:text-school-gold rounded-full flex items-center justify-center font-bold text-xl">1</div>
-                            <div>
-                                <h3 class="text-xl font-bold mb-2">Inquiry & Visit</h3>
-                                <p class="text-gray-600 dark:text-gray-400">Start by filling out our online inquiry form or scheduling a campus tour to experience our environment firsthand.</p>
+        <!-- Admission Details -->
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <div class="grid md:grid-cols-2 gap-12 items-start">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-6 border-l-4 border-school-red pl-4 text-school-blue dark:text-white" data-i18n="admissionProcess">Admission Process</h2>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-school-red text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">1</div>
+                                <div>
+                                    <h3 class="font-bold text-xl mb-1" data-i18n="regStep1">Registration</h3>
+                                    <p class="text-gray-600 dark:text-gray-400" data-i18n="regStep1Desc">Apply online or in person at the NMCT registration office. Candidates must have completed 9th grade.</p>
+                                </div>
                             </div>
-                        </div>
-                        <div class="flex gap-6">
-                            <div class="flex-shrink-0 w-12 h-12 bg-school-gold text-school-navy dark:text-school-gold rounded-full flex items-center justify-center font-bold text-xl">2</div>
-                            <div>
-                                <h3 class="text-xl font-bold mb-2">Application Submission</h3>
-                                <p class="text-gray-600 dark:text-gray-400">Submit the completed application form along with previous academic records and a recommendation letter.</p>
+                            <div class="flex items-start">
+                                <div class="bg-school-red text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">2</div>
+                                <div>
+                                    <h3 class="font-bold text-xl mb-1" data-i18n="firstEntrance">Entrance Exam</h3>
+                                    <p class="text-gray-600 dark:text-gray-400" data-i18n="regStep2Desc">The exam includes Mathematics, Physics, and Logic tests designed to assess potential for engineering studies.</p>
+                                </div>
                             </div>
-                        </div>
-                        <div class="flex gap-6">
-                            <div class="flex-shrink-0 w-12 h-12 bg-school-gold text-school-navy dark:text-school-gold rounded-full flex items-center justify-center font-bold text-xl">3</div>
-                            <div>
-                                <h3 class="text-xl font-bold mb-2">Assessment & Interview</h3>
-                                <p class="text-gray-600 dark:text-gray-400">Students will undergo a placement assessment followed by a friendly interview with our admissions team.</p>
+                            <div class="flex items-start">
+                                <div class="bg-school-red text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">3</div>
+                                <div>
+                                    <h3 class="font-bold text-xl mb-1" data-i18n="interviewDate">Interview</h3>
+                                    <p class="text-gray-600 dark:text-gray-400" data-i18n="regStep3Desc">Shortlisted candidates will be invited for an interview to evaluate their motivation and interest in the technical field.</p>
+                                </div>
                             </div>
-                        </div>
-                        <div class="flex gap-6">
-                            <div class="flex-shrink-0 w-12 h-12 bg-school-gold text-school-navy dark:text-school-gold rounded-full flex items-center justify-center font-bold text-xl">4</div>
-                            <div>
-                                <h3 class="text-xl font-bold mb-2">Decision & Enrollment</h3>
-                                <p class="text-gray-600 dark:text-gray-400">Once accepted, complete the enrollment formalities and fee payment to secure your place at Excellence Academy.</p>
+                            <div class="flex items-start">
+                                <div class="bg-school-red text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">4</div>
+                                <div>
+                                    <h3 class="font-bold text-xl mb-1" data-i18n="regStep4">Final Result</h3>
+                                    <p class="text-gray-600 dark:text-gray-400" data-i18n="regStep4Desc">Successful candidates will be notified and required to complete the enrollment process.</p>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="mt-16 bg-white dark:bg-gray-900 p-8 rounded-xl shadow-lg border-l-8 border-school-navy">
-                        <h3 class="text-2xl font-bold mb-4">Ready to Apply?</h3>
-                        <p class="mb-6 text-gray-600 dark:text-gray-400">Our application portal for the 2024-2025 academic year is now open. Don't miss the chance to be part of something great.</p>
-                        <a href="#" class="bg-school-gold hover:bg-yellow-600 text-school-navy dark:text-school-gold px-8 py-3 rounded font-bold transition inline-block">Start Application</a>
-                    </div>
-                </div>
-
-                <div class="lg:w-1/3">
-                    <div class="bg-school-navy text-white p-8 rounded-xl shadow-xl sticky top-24">
-                        <h3 class="text-2xl font-bold mb-6">Important Dates</h3>
-                        <ul class="space-y-6">
-                            <li>
-                                <span class="text-school-gold font-bold block">October 1, 2023</span>
-                                <p class="text-sm">Applications Open</p>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl shadow-lg">
+                        <h2 class="text-2xl font-bold mb-6 text-school-blue dark:text-white" data-i18n="importantDates">Important Dates</h2>
+                        <ul class="space-y-4">
+                            <li class="flex justify-between border-b border-gray-200 dark:border-gray-700 pb-2">
+                                <span class="font-semibold">Application Start:</span>
+                                <span>March 15, 2024</span>
                             </li>
-                            <li>
-                                <span class="text-school-gold font-bold block">January 15, 2024</span>
-                                <p class="text-sm">Priority Application Deadline</p>
+                            <li class="flex justify-between border-b border-gray-200 dark:border-gray-700 pb-2">
+                                <span class="font-semibold" data-i18n="firstEntrance">Entrance Exam:</span>
+                                <span>May 20, 2024</span>
                             </li>
-                            <li>
-                                <span class="text-school-gold font-bold block">March 1, 2024</span>
-                                <p class="text-sm">General Admission Notification</p>
+                            <li class="flex justify-between border-b border-gray-200 dark:border-gray-700 pb-2">
+                                <span class="font-semibold" data-i18n="interviewDate">Interview:</span>
+                                <span>June 05, 2024</span>
                             </li>
-                            <li>
-                                <span class="text-school-gold font-bold block">April 15, 2024</span>
-                                <p class="text-sm">Enrollment Deposit Due</p>
+                            <li class="flex justify-between border-b border-gray-200 dark:border-gray-700 pb-2">
+                                <span class="font-semibold">Enrollment Deadline:</span>
+                                <span>August 25, 2024</span>
                             </li>
                         </ul>
-                        <div class="mt-10 pt-8 border-t border-gray-700 text-center">
-                            <h4 class="font-bold mb-4">Have Questions?</h4>
-                            <p class="text-sm text-gray-300 mb-6">Contact our admissions office at admissions@excellence.edu or call (123) 456-7890.</p>
-                            <a href="contact.html" class="text-school-gold font-bold hover:underline">Contact Admissions</a>
+                        <div class="mt-8">
+                            <a href="#" class="block w-full bg-school-red hover:bg-opacity-90 text-white text-center font-bold py-3 rounded-lg transition" data-i18n="applyNow">Apply Now</a>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-16">
-        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-gray-800 pb-12">
+    <footer class="bg-gray-900 text-white pt-12 pb-6">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
             <div class="col-span-1 md:col-span-1">
-                <div class="flex items-center space-x-3 mb-6">
-                    <i class="fas fa-graduation-cap text-3xl text-school-gold"></i>
-                    <span class="text-2xl font-bold tracking-tight uppercase">Excellence Academy</span>
+                <div class="flex items-center space-x-3 mb-4">
+                    <img src="assets/logo.jpeg" alt="NMCT Logo" class="h-10 w-10 object-contain bg-white rounded-full p-1">
+                    <span class="text-xl font-bold" data-i18n="schoolNameShort">NMCT KOSEN</span>
                 </div>
-                <p class="text-gray-400 mb-6">Empowering students to reach their full potential through innovative education and character building.</p>
-                <div class="flex space-x-4">
-                    <a href="#" class="text-2xl hover:text-school-gold transition"><i class="fab fa-facebook"></i></a>
-                    <a href="#" class="text-2xl hover:text-school-gold transition"><i class="fab fa-twitter"></i></a>
-                    <a href="#" class="text-2xl hover:text-school-gold transition"><i class="fab fa-instagram"></i></a>
-                    <a href="#" class="text-2xl hover:text-school-gold transition"><i class="fab fa-linkedin"></i></a>
-                </div>
+                <p class="text-gray-400 text-sm" data-i18n="heroSubtitle">Based on the Japanese KOSEN model, providing high-quality engineering education.</p>
             </div>
             <div>
-                <h4 class="text-lg font-bold mb-6">Quick Links</h4>
-                <ul class="space-y-4 text-gray-400">
-                    <li><a href="about.html" class="hover:text-white transition">Mission & Vision</a></li>
-                    <li><a href="academics.html" class="hover:text-white transition">Our Curriculum</a></li>
-                    <li><a href="admissions.html" class="hover:text-white transition">Apply Online</a></li>
-                    <li><a href="#" class="hover:text-white transition">Term Dates</a></li>
-                    <li><a href="contact.html" class="hover:text-white transition">Visit Us</a></li>
+                <h4 class="text-lg font-bold mb-4" data-i18n="home">Quick Links</h4>
+                <ul class="text-gray-400 space-y-2">
+                    <li><a href="index.html" class="hover:text-school-red transition" data-i18n="home">Home</a></li>
+                    <li><a href="about.html" class="hover:text-school-red transition" data-i18n="about">About</a></li>
+                    <li><a href="academics.html" class="hover:text-school-red transition" data-i18n="academics">Academics</a></li>
+                    <li><a href="contact.html" class="hover:text-school-red transition" data-i18n="contact">Contact</a></li>
                 </ul>
             </div>
             <div>
-                <h4 class="text-lg font-bold mb-6">Resources</h4>
-                <ul class="space-y-4 text-gray-400">
-                    <li><a href="#" class="hover:text-white transition">Student Portal</a></li>
-                    <li><a href="#" class="hover:text-white transition">Parent Portal</a></li>
-                    <li><a href="#" class="hover:text-white transition">Staff Directory</a></li>
-                    <li><a href="#" class="hover:text-white transition">Alumni Association</a></li>
-                    <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                <h4 class="text-lg font-bold mb-4" data-i18n="contact">Contact</h4>
+                <ul class="text-gray-400 space-y-2 text-sm">
+                    <li><i class="fas fa-map-marker-alt mr-2 text-school-red"></i> Bayanzurkh District, Ulaanbaatar, Mongolia</li>
+                    <li><i class="fas fa-phone mr-2 text-school-red"></i> +976 7015 xxxx</li>
+                    <li><i class="fas fa-envelope mr-2 text-school-red"></i> info@newmongol.edu.mn</li>
                 </ul>
             </div>
             <div>
-                <h4 class="text-lg font-bold mb-6">Newsletter</h4>
-                <p class="text-gray-400 mb-4">Subscribe to our newsletter for latest updates.</p>
-                <form class="flex flex-col space-y-3">
-                    <input type="email" placeholder="Email Address" class="bg-gray-800 border-none rounded px-4 py-3 focus:ring-2 focus:ring-school-gold outline-none">
-                    <button class="bg-school-gold text-school-navy dark:text-school-gold font-bold py-3 rounded hover:bg-yellow-600 transition">Subscribe</button>
-                </form>
+                <h4 class="text-lg font-bold mb-4" data-i18n="subscribe">Subscribe</h4>
+                <div class="flex">
+                    <input type="email" placeholder="Email" data-i18n-placeholder="emailPlaceholder" class="bg-gray-800 text-white px-3 py-2 rounded-l focus:outline-none w-full border border-gray-700">
+                    <button class="bg-school-red px-4 py-2 rounded-r hover:bg-opacity-90 transition"><i class="fas fa-paper-plane"></i></button>
+                </div>
             </div>
         </div>
-        <div class="container mx-auto px-6 mt-8 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
-            <p>&copy; <span class="current-year"></span> Excellence Academy. All Rights Reserved.</p>
-            <p class="mt-4 md:mt-0">123 Education Drive, Knowledge City, State 45678</p>
+        <div class="container mx-auto px-4 mt-12 pt-6 border-t border-gray-800 text-center text-gray-500 text-sm">
+            <p>&copy; <span class="current-year"></span> New Mongol College of Technology. <span data-i18n="allRightsReserved">All Rights Reserved.</span></p>
         </div>
     </footer>
 
-    <button id="backToTop" class="fixed bottom-8 right-8 bg-school-gold text-school-navy w-12 h-12 rounded-full shadow-lg hidden flex items-center justify-center hover:bg-yellow-600 transition z-50">
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-school-red text-white w-12 h-12 rounded-full shadow-lg hidden flex items-center justify-center hover:bg-opacity-90 transition z-50">
         <i class="fas fa-arrow-up"></i>
     </button>
 </body>
